@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGNALBIO | Therapeutics for Your Healthy Life</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#1E40AF',
+                            royal: '#2563EB',
+                            cyan: '#06B6D4',
+                            teal: '#2DD4BF',
+                            indigo: '#4338CA',
+                            dark: '#0B132B',
+                            slate: '#1E293B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #2DD4BF 0%, #3B82F6 50%, #4F46E5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0B132B 0%, #172554 60%, #1E1B4B 100%);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.1), 0 8px 10px -6px rgba(37, 99, 235, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Navigation -->
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo SVG matching SignalBio brand identity -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="sbTop" x1="10" y1="10" x2="90" y2="25" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38BDF8"/>
+                                <stop offset="100%" stop-color="#4ADE80"/>
+                            </linearGradient>
+                            <linearGradient id="sbMid" x1="15" y1="25" x2="85" y2="75" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#3B82F6"/>
+                                <stop offset="100%" stop-color="#60A5FA"/>
+                            </linearGradient>
+                            <linearGradient id="sbBot" x1="10" y1="80" x2="90" y2="70" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#2563EB"/>
+                                <stop offset="100%" stop-color="#4F46E5"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M28 10H92L78 30H28C20 30 16 36 16 42C16 22 18 10 28 10Z" fill="url(#sbTop)"/>
+                        <path d="M16 32C16 26 22 26 30 26L50 60H30L16 32Z" fill="url(#sbMid)"/>
+                        <path d="M52 40H72L86 68C86 74 80 74 72 74L52 40Z" fill="url(#sbMid)"/>
+                        <path d="M72 90H8L22 70H72C80 70 84 64 84 58C84 78 82 90 72 90Z" fill="url(#sbBot)"/>
+                    </svg>
+                    <div class="flex items-start">
+                        <span class="text-2xl font-extrabold tracking-tight text-blue-600">SIGNALBIO</span>
+                        <span class="text-xs font-bold text-blue-600 ml-0.5 mt-0.5">&reg;</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+                    <a href="#about" class="hover:text-blue-600 transition-colors" data-ko="회사소개" data-en="About">회사소개</a>
+                    <a href="#technology" class="hover:text-blue-600 transition-colors" data-ko="핵심플랫폼" data-en="Platform">핵심플랫폼</a>
+                    <a href="#pipeline" class="hover:text-blue-600 transition-colors" data-ko="파이프라인" data-en="Pipeline">파이프라인</a>
+                    <a href="#patents" class="hover:text-blue-600 transition-colors" data-ko="특허현황" data-en="Patents">특허현황</a>
+                    <a href="#business" class="hover:text-blue-600 transition-colors" data-ko="사업계획 & IR" data-en="Business & IR">사업계획 &amp; IR</a>
+                    <a href="#team" class="hover:text-blue-600 transition-colors" data-ko="연구진 & 연혁" data-en="Team & History">연구진 &amp; 연혁</a>
+                </nav>
+
+                <!-- Language Toggle & Contact CTA -->
+                <div class="flex items-center gap-3">
+                    <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full text-xs font-bold border border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-100 transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="langLabel">EN / 한국어</span>
+                    </button>
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition-all" data-ko="파트너십 문의" data-en="Contact Us">
+                        파트너십 문의
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-24 lg:pt-44 lg:pb-32 gradient-bg text-white overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-cyan-400 blur-3xl"></div>
+            <div class="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-blue-600 blur-3xl"></div>
+        </div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wOCkiLz48L3N2Zz4=')]"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-cyan-300 text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span data-ko="AI & 구조기반 차세대 이중항체 플랫폼 기업" data-en="AI & Structure-Based Next-Gen Bispecific Antibody Platform">AI &amp; 구조기반 차세대 이중항체 플랫폼 기업</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Therapeutics for <br>
+                        <span class="gradient-text">Your Healthy Life</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl" data-ko="시그널바이오는 트랜스페린 수용체(TfR1) 구조 및 AI 기반 항체 설계 기술을 통해 뇌혈관장벽(BBB) 투과와 세포 내 엔도좀 탈출(Endosomal Escape) 효율을 극대화하여 치매 및 난치성 암 치료의 새로운 패러다임을 제시합니다." data-en="SignalBio pioneers next-generation therapeutics for Alzheimer's disease and intractable cancers by maximizing Blood-Brain Barrier (BBB) penetration and endosomal escape through AI and structure-based TfR1 bispecific antibody engineering.">
+                        시그널바이오는 트랜스페린 수용체(TfR1) 구조 및 AI 기반 항체 설계 기술을 통해 뇌혈관장벽(BBB) 투과와 세포 내 엔도좀 탈출(Endosomal Escape) 효율을 극대화하여 치매 및 난치성 암 치료의 새로운 패러다임을 제시합니다.
+                    </p>
+                    <div class="pt-4 flex flex-wrap gap-4">
+                        <a href="#pipeline" class="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-lg shadow-blue-600/30 transition-all flex items-center gap-2">
+                            <span data-ko="파이프라인 살펴보기" data-en="Explore Pipeline">파이프라인 살펴보기</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#technology" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold backdrop-blur-sm transition-all">
+                            <span data-ko="핵심 플랫폼 기술" data-en="Core Platform Tech">핵심 플랫폼 기술</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Key Metrics Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-lg border border-white/15 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <span class="text-sm font-semibold text-cyan-300 uppercase tracking-wider">Key Highlights</span>
+                            <span class="text-xs text-slate-400">Est. July 2020</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-900/50 p-4 rounded-xl border border-white/5">
+                                <div class="text-3xl font-extrabold text-cyan-400">10~20x</div>
+                                <div class="text-xs text-slate-300 mt-1" data-ko="기존 치료제(Leqembi) 대비 높은 BBB 투과 효율" data-en="Higher BBB penetration vs. Leqembi">기존 치료제(Leqembi) 대비 높은 BBB 투과 효율</div>
+                            </div>
+                            <div class="bg-slate-900/50 p-4 rounded-xl border border-white/5">
+                                <div class="text-3xl font-extrabold text-blue-400">Phase I</div>
+                                <div class="text-xs text-slate-300 mt-1" data-ko="치매 치료제(SB-001) GLP 독성 완료 및 임상1상 진입" data-en="SB-001 GLP-Tox completed, Phase I IND">치매 치료제(SB-001) GLP 독성 완료 및 임상1상 진입</div>
+                            </div>
+                            <div class="bg-slate-900/50 p-4 rounded-xl border border-white/5">
+                                <div class="text-3xl font-extrabold text-teal-400">First-in-Class</div>
+                                <div class="text-xs text-slate-300 mt-1" data-ko="엔도좀 탈출 기반 항암 AOC(siRNA) 전달 플랫폼" data-en="Endosomal escape AOC (siRNA) cancer platform">엔도좀 탈출 기반 항암 AOC(siRNA) 전달 플랫폼</div>
+                            </div>
+                            <div class="bg-slate-900/50 p-4 rounded-xl border border-white/5">
+                                <div class="text-3xl font-extrabold text-indigo-400">GMP</div>
+                                <div class="text-xs text-slate-300 mt-1" data-ko="한양대 항체 임상시료 GMP 생산시설 구축 완료" data-en="Clinical-grade antibody GMP facility established">한양대 항체 임상시료 GMP 생산시설 구축 완료</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Summary / About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-blue-600 font-bold text-sm tracking-wider uppercase">Executive Summary</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2" data-ko="미충족 의료 수요를 해결하는 혁신 바이오텍" data-en="Solving Unmet Medical Needs in CNS & Oncology">
+                    미충족 의료 수요를 해결하는 혁신 바이오텍
+                </h2>
+                <p class="text-slate-600 mt-4 leading-relaxed" data-ko="고령화 사회로 진입함에 따라 치매와 암에 대한 혁신적 치료 기술이 절실합니다. 시그널바이오는 검증된 치료 물질에 독자적인 생체 장벽 투과 플랫폼을 결합하여 개발 기간을 단축하고 성공률을 극대화합니다." data-en="Aging populations urgently require breakthrough therapies for Alzheimer's and cancer. SignalBio combines proven therapeutic payloads with proprietary barrier-penetration platforms to accelerate development and maximize clinical success.">
+                    고령화 사회로 진입함에 따라 치매와 암에 대한 혁신적 치료 기술이 절실합니다. 시그널바이오는 검증된 치료 물질에 독자적인 생체 장벽 투과 플랫폼을 결합하여 개발 기간을 단축하고 성공률을 극대화합니다.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Alzheimer's Unmet Need -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200/80 card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3" data-ko="퇴행성 뇌질환 (Alzheimer's Disease)" data-en="Neurodegenerative Diseases (Alzheimer's)">퇴행성 뇌질환 (Alzheimer's Disease)</h3>
+                    <ul class="space-y-3 text-slate-600 text-sm leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-blue-600 mt-1"></i>
+                            <span data-ko="2030년 전 세계 치매 환자 8,800만 명, 치료제 시장 $35B(약 45~850조 원 규모 성장 전망), 국내 환자 100만 명 돌파 및 사회적 비용 급증" data-en="88M global patients by 2030 ($35B therapeutics market); 1M+ patients in Korea with rapidly rising social costs.">2030년 전 세계 치매 환자 8,800만 명, 치료제 시장 $35B(국내 환자 100만 명 돌파 및 사회적 비용 $38B 전망)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-blue-600 mt-1"></i>
+                            <span data-ko="기존 항체 치료제(레켐비 등)는 낮은 뇌혈관장벽(BBB) 투과율로 인해 고용량 투여가 필요하며 임상 효능 한계 및 부작용 발생" data-en="Existing antibodies (e.g., Leqembi) suffer from poor BBB penetration, requiring high doses with limited efficacy and side effects.">기존 항체 치료제(레켐비 등)는 낮은 뇌혈관장벽(BBB) 투과율로 인해 고용량 투여가 필요하며 임상 효능 한계 존재</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-blue-600 mt-1"></i>
+                            <span data-ko="시그널바이오는 구조/AI 기반 TfR1 셔틀 기술을 통해 기존 대비 10~20배 높은 BBB 투과율과 아밀로이드 플라크 제거 효능 입증" data-en="SignalBio's AI/structure-engineered TfR1 shuttle achieves 10–20x higher BBB penetration and superior amyloid plaque clearance.">시그널바이오는 구조/AI 기반 TfR1 셔틀 기술을 통해 기존 대비 10~20배 높은 BBB 투과율과 아밀로이드 플라크 제거 효능 입증</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Oncology Unmet Need -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200/80 card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-dna"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3" data-ko="난치성 암질환 (Oncology / Solid Tumors)" data-en="Intractable Cancers (Oncology)">난치성 암질환 (Oncology / Solid Tumors)</h3>
+                    <ul class="space-y-3 text-slate-600 text-sm leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-cyan-600 mt-1"></i>
+                            <span data-ko="글로벌 항암제 시장은 2022년 $180B에서 2032년 $450B 규모로 폭발적 성장" data-en="Global oncology therapeutics market projected to grow from $180B (2022) to $450B (2032).">글로벌 항암제 시장은 2022년 $180B에서 2032년 $450B 규모로 폭발적 성장</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-cyan-600 mt-1"></i>
+                            <span data-ko="핵심 암 유발 표적의 다수가 세포 내부에 존재하나, 기존 저분자 화합물은 특이성이 낮아 부작용이 크고 항체·siRNA는 세포질 전달에 한계" data-en="Most key cancer targets reside inside cells; small molecules lack specificity while biologics/siRNAs struggle with cytosolic delivery.">핵심 암 유발 표적의 다수가 세포 내부에 존재하나, 기존 저분자 화합물은 특이성이 낮고 항체·siRNA는 세포질 전달에 한계</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-cyan-600 mt-1"></i>
+                            <span data-ko="암세포 과발현 TfR 표적 및 엔도좀 탈출 기술 기반 AOC(항체-올리고뉴클레오타이드 접합체)로 대장암·췌장암 세포질 내 정밀 전달 실현" data-en="Tumor-selective TfR targeting + endosomal escape AOC technology enables precise cytosolic siRNA delivery for colon and pancreatic cancers.">암세포 과발현 TfR 표적 및 엔도좀 탈출 기술 기반 AOC(항체-올리고뉴클레오타이드 접합체)로 대장암·췌장암 세포질 내 정밀 전달 실현</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Platform Technology Section -->
+    <section id="technology" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-400 font-bold text-sm tracking-wider uppercase">Core Platform Technology</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2" data-ko="TfR1 이중항체 기반 듀얼 전달 플랫폼" data-en="TfR1 Bispecific Dual-Delivery Platform">
+                    TfR1 이중항체 기반 듀얼 전달 플랫폼
+                </h2>
+                <p class="text-slate-400 mt-4" data-ko="단백질 구조 생물학과 AI 기반 항체 엔지니어링으로 생체 내 가장 강력한 두 가지 장벽(BBB & 엔도좀 막)을 돌파합니다." data-en="Combining structural biology and AI-driven antibody engineering to overcome the body's two toughest barriers: the BBB and endosomal membranes.">
+                    단백질 구조 생물학과 AI 기반 항체 엔지니어링으로 생체 내 가장 강력한 두 가지 장벽(BBB &amp; 엔도좀 막)을 돌파합니다.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-10">
+                <!-- Platform 1: BBB Shuttle -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold">PLATFORM 01</span>
+                            <span class="text-xs text-slate-400">Receptor-Mediated Transcytosis (RMT)</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4" data-ko="고효율 뇌혈관장벽(BBB) 셔틀 플랫폼" data-en="High-Efficiency BBB Shuttle Platform">고효율 뇌혈관장벽(BBB) 셔틀 플랫폼</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6" data-ko="뇌혈관 내피세포의 트랜스페린 수용체(TfR1)에 최적화된 친화도로 결합하여 수용체 매개 트랜스사이토시스(RMT)를 유도, 치료용 항체를 뇌 실질 내부로 효율적으로 수송합니다." data-en="Binds TfR1 on brain endothelial cells with structure-optimized affinity to trigger receptor-mediated transcytosis (RMT), efficiently delivering therapeutic antibodies into the brain parenchyma.">
+                            뇌혈관 내피세포의 트랜스페린 수용체(TfR1)에 최적화된 친화도로 결합하여 수용체 매개 트랜스사이토시스(RMT)를 유도, 치료용 항체를 뇌 실질 내부로 효율적으로 수송합니다.
+                        </p>
+
+                        <!-- Visual Mechanism Diagram (SVG) -->
+                        <div class="bg-slate-900/90 rounded-xl p-5 border border-slate-700/80 mb-6">
+                            <div class="text-xs font-semibold text-cyan-400 mb-3 text-center">BBB Transcytosis Mechanism</div>
+                            <div class="grid grid-cols-3 gap-2 text-center items-center text-xs">
+                                <div class="p-3 rounded-lg bg-blue-950/80 border border-blue-800/50">
+                                    <div class="font-bold text-blue-300 mb-1">1. Blood Side</div>
+                                    <div class="text-slate-400 text-[11px]">AI/구조기반 anti-TfR1 이중항체 결합</div>
+                                </div>
+                                <div class="p-3 rounded-lg bg-cyan-950/80 border border-cyan-800/50">
+                                    <div class="font-bold text-cyan-300 mb-1">2. Transcytosis</div>
+                                    <div class="text-slate-400 text-[11px]">RMT 경로를 통한 내피세포 통과 (10~20배 향상)</div>
+                                </div>
+                                <div class="p-3 rounded-lg bg-teal-950/80 border border-teal-800/50">
+                                    <div class="font-bold text-teal-300 mb-1">3. Brain Side</div>
+                                    <div class="text-slate-400 text-[11px]">뇌 내 표적(A&beta; 등) 도달 및 플라크 제거</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-700/80 text-sm">
+                        <div>
+                            <span class="text-slate-400 block text-xs">세포 투과 검증</span>
+                            <span class="font-bold text-cyan-400">대조군 대비 &gt;10배 투과</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block text-xs">동물모델 효능 (SAMP8)</span>
+                            <span class="font-bold text-cyan-400">Lecanemab 대비 월등한 플라크 감소</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform 2: Endosomal Escape & AOC -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold">PLATFORM 02</span>
+                            <span class="text-xs text-slate-400">Cytosolic Delivery &amp; AOC</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4" data-ko="엔도좀 탈출 및 암세포 특이적 AOC 플랫폼" data-en="Endosomal Escape & Tumor-Selective AOC Platform">엔도좀 탈출 및 암세포 특이적 AOC 플랫폼</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6" data-ko="암세포 표면에 과발현되는 TfR1을 통해 내포작용(Internalization)으로 유입된 후, 엔도좀 내에서 분해되지 않고 세포질로 탈출하여 결합된 치료용 siRNA·단백질을 세포 내 표적에 직접 전달합니다." data-en="Internalized via tumor-overexpressed TfR1, our engineered antibody escapes the endosome prior to lysosomal degradation, releasing conjugated siRNA or protein payloads directly into the cytosol.">
+                            암세포 표면에 과발현되는 TfR1을 통해 내포작용(Internalization)으로 유입된 후, 엔도좀 내에서 분해되지 않고 세포질로 탈출하여 결합된 치료용 siRNA·단백질을 세포 내 표적에 직접 전달합니다.
+                        </p>
+
+                        <!-- Visual Mechanism Diagram -->
+                        <div class="bg-slate-900/90 rounded-xl p-5 border border-slate-700/80 mb-6">
+                            <div class="text-xs font-semibold text-teal-400 mb-3 text-center">5-Step Cytosolic siRNA Delivery (AOC)</div>
+                            <div class="flex flex-wrap justify-between items-center gap-1.5 text-[11px] text-center">
+                                <div class="flex-1 min-w-[85px] p-2 rounded bg-slate-800 border border-slate-700">
+                                    <span class="text-teal-400 font-bold block">&oplus; TfR1 결합</span>
+                                    <span class="text-slate-400">암세포 선택 인식</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-slate-600 text-[10px]"></i>
+                                <div class="flex-1 min-w-[85px] p-2 rounded bg-slate-800 border border-slate-700">
+                                    <span class="text-teal-400 font-bold block">&otimes; 엔도좀 탈출</span>
+                                    <span class="text-slate-400">세포질 방출</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-slate-600 text-[10px]"></i>
+                                <div class="flex-1 min-w-[85px] p-2 rounded bg-slate-800 border border-slate-700">
+                                    <span class="text-teal-400 font-bold block">&oslash; GSH 환원</span>
+                                    <span class="text-slate-400">siRNA 분리 및 RISC 활성화</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-700/80 text-sm">
+                        <div>
+                            <span class="text-slate-400 block text-xs">세포질 전달 선택성</span>
+                            <span class="font-bold text-teal-400">정상세포(HEK293) 대비 암세포 특이 전달</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block text-xs">항암 효능 검증</span>
+                            <span class="font-bold text-teal-400">DUSP28 siRNA AOC 암세포 콜로니 억제</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pipeline & R&D Status Section -->
+    <section id="pipeline" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-blue-600 font-bold text-sm tracking-wider uppercase">R&amp;D Pipeline</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2" data-ko="신약 개발 파이프라인 및 마일스톤" data-en="Therapeutic Pipeline & Milestones">
+                    신약 개발 파이프라인 및 마일스톤
+                </h2>
+                <p class="text-slate-600 mt-4" data-ko="선도 파이프라인 SB-001의 임상 1상 진입과 함께 대장암, 췌장암, 파킨슨병, 헌팅턴병으로 파이프라인을 확장하고 있습니다." data-en="Advancing lead candidate SB-001 into Phase I clinical trials while expanding into colorectal cancer, pancreatic cancer, Parkinson's, and Huntington's diseases.">
+                    선도 파이프라인 SB-001의 임상 1상 진입과 함께 대장암, 췌장암, 파킨슨병, 헌팅턴병으로 파이프라인을 확장하고 있습니다.
+                </p>
+            </div>
+
+            <!-- Interactive Pipeline Table -->
+            <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-sm mb-14">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                            <th class="py-4 px-6 font-semibold">Code / Program</th>
+                            <th class="py-4 px-6 font-semibold">Target / Modality</th>
+                            <th class="py-4 px-6 font-semibold">Indication</th>
+                            <th class="py-4 px-6 font-semibold text-center">Discovery</th>
+                            <th class="py-4 px-6 font-semibold text-center">Pre-Clinical (GLP)</th>
+                            <th class="py-4 px-6 font-semibold text-center">Phase I</th>
+                            <th class="py-4 px-6 font-semibold text-center">Phase II/III</th>
+                            <th class="py-4 px-6 font-semibold">Status &amp; Goal</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-sm">
+                        <!-- Row 1: Alzheimer's -->
+                        <tr class="hover:bg-blue-50/40 transition-colors">
+                            <td class="py-5 px-6 font-bold text-blue-700">SB-001<br><span class="text-xs font-normal text-slate-500">BBB-Shuttle Bispecific</span></td>
+                            <td class="py-5 px-6 text-slate-700">A&beta; &times; TfR1<br><span class="text-xs text-slate-500">Knob-into-Hole 이중항체</span></td>
+                            <td class="py-5 px-6 font-semibold text-slate-900">알츠하이머 치매<br><span class="text-xs font-normal text-slate-500">Alzheimer's Disease</span></td>
+                            <td colspan="3" class="py-5 px-4">
+                                <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden p-0.5">
+                                    <div class="bg-gradient-to-r from-blue-600 to-cyan-400 h-full rounded-full" style="width: 82%"></div>
+                                </div>
+                                <div class="flex justify-between text-[11px] text-blue-700 font-semibold mt-1">
+                                    <span>GLP 독성 완료 ('24)</span>
+                                    <span>임상1상 IND 신청/진행 ('26)</span>
+                                </div>
+                            </td>
+                            <td class="py-5 px-4 text-center text-xs text-slate-400">'27~'28 예정</td>
+                            <td class="py-5 px-6 text-xs text-slate-600">한양대병원 임상1상<br>'28~'29 식약처 허가 목표</td>
+                        </tr>
+                        <!-- Row 2: Colon Cancer -->
+                        <tr class="hover:bg-blue-50/40 transition-colors">
+                            <td class="py-5 px-6 font-bold text-cyan-700">SB-AOC-01<br><span class="text-xs font-normal text-slate-500">Endosome Escape AOC</span></td>
+                            <td class="py-5 px-6 text-slate-700">DUSP28 &times; TfR1<br><span class="text-xs text-slate-500">Antibody-siRNA Conjugate</span></td>
+                            <td class="py-5 px-6 font-semibold text-slate-900">대장암 (전이성)<br><span class="text-xs font-normal text-slate-500">Colorectal Cancer</span></td>
+                            <td colspan="3" class="py-5 px-4">
+                                <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden p-0.5">
+                                    <div class="bg-gradient-to-r from-cyan-600 to-teal-400 h-full rounded-full" style="width: 55%"></div>
+                                </div>
+                                <div class="flex justify-between text-[11px] text-cyan-700 font-semibold mt-1">
+                                    <span>효능검증 완료</span>
+                                    <span>전임상 개발 ('24~'25)</span>
+                                </div>
+                            </td>
+                            <td class="py-5 px-4 text-center text-xs text-slate-400">'27~'30 예정</td>
+                            <td class="py-5 px-6 text-xs text-slate-600">'26~'27 임상1상 진입<br>'30 식약처 허가 목표</td>
+                        </tr>
+                        <!-- Row 3: Pancreatic Cancer -->
+                        <tr class="hover:bg-blue-50/40 transition-colors">
+                            <td class="py-5 px-6 font-bold text-teal-700">SB-AOC-02<br><span class="text-xs font-normal text-slate-500">Endosome Escape AOC</span></td>
+                            <td class="py-5 px-6 text-slate-700">Intracellular Target &times; TfR1<br><span class="text-xs text-slate-500">Antibody-siRNA Conjugate</span></td>
+                            <td class="py-5 px-6 font-semibold text-slate-900">췌장암<br><span class="text-xs font-normal text-slate-500">Pancreatic Cancer</span></td>
+                            <td colspan="3" class="py-5 px-4">
+                                <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden p-0.5">
+                                    <div class="bg-gradient-to-r from-teal-600 to-emerald-400 h-full rounded-full" style="width: 48%"></div>
+                                </div>
+                                <div class="flex justify-between text-[11px] text-teal-700 font-semibold mt-1">
+                                    <span>AsPC-1 저해 확인</span>
+                                    <span>전임상 개발 ('25~'26)</span>
+                                </div>
+                            </td>
+                            <td class="py-5 px-4 text-center text-xs text-slate-400">확장 파이프라인</td>
+                            <td class="py-5 px-6 text-xs text-slate-600">전임상 개발 진행 중</td>
+                        </tr>
+                        <!-- Row 4: Pipeline Extension -->
+                        <tr class="hover:bg-blue-50/40 transition-colors">
+                            <td class="py-5 px-6 font-bold text-indigo-700">SB-EXT<br><span class="text-xs font-normal text-slate-500">Platform Expansion</span></td>
+                            <td class="py-5 px-6 text-slate-700">CNS &amp; Solid Tumor Targets<br><span class="text-xs text-slate-500">Bispecific / AOC</span></td>
+                            <td class="py-5 px-6 font-semibold text-slate-900">파킨슨병, 헌팅턴병,<br>유방암, 간암</td>
+                            <td colspan="3" class="py-5 px-4">
+                                <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden p-0.5">
+                                    <div class="bg-indigo-500 h-full rounded-full" style="width: 30%"></div>
+                                </div>
+                                <div class="text-[11px] text-indigo-700 font-semibold mt-1">후보물질 도출 및 비임상 연구</div>
+                            </td>
+                            <td class="py-5 px-4 text-center text-xs text-slate-400">-</td>
+                            <td class="py-5 px-6 text-xs text-slate-600">플랫폼 기반 적응증 확대</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SB-001 Preclinical & CMC Proof Cards -->
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <div class="text-blue-600 font-bold text-sm mb-2">01. 유효성 검증 (In Vivo)</div>
+                    <h4 class="font-bold text-slate-900 mb-2">SAMP8 치매 모델 효능</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">14주간 주 1회(3 mg/kg) 투여 시 동일 용량의 기존 Lecanemab 대비 월등한 뇌 내 아밀로이드 플라크 감소 효능 입증</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <div class="text-blue-600 font-bold text-sm mb-2">02. 안전성 검증 (GLP-Tox)</div>
+                    <h4 class="font-bold text-slate-900 mb-2">4주 반복 투여 독성시험</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">hTfR knock-in 마우스 대상 유효농도(3mg/kg)의 10배인 30mg/kg까지 4주 반복(5회) 투여 시 독성 미발현 확인 (바이오톡스텍 수행)</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <div class="text-blue-600 font-bold text-sm mb-2">03. 생산세포주 &amp; 품질</div>
+                    <h4 class="font-bold text-slate-900 mb-2">단일클론 세포주 및 특성분석</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">단일클론(Monoclonality) 생산세포주 확보 및 GMP 등급 시료의 LC-MS 당사슬(Glycan)·아미노산 서열 분석 완료 (KBIO)</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <div class="text-blue-600 font-bold text-sm mb-2">04. 임상 시료 생산</div>
+                    <h4 class="font-bold text-slate-900 mb-2">GMP 생산시설 및 임상 인프라</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">한양대학교 내 항체 임상시료 GMP 생산시설 구축 완료 및 한양대병원 성동구 치매센터 연계 신속 임상1상 추진</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intellectual Property (Patents) Section -->
+    <section id="patents" class="py-20 bg-slate-50 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-blue-600 font-bold text-sm tracking-wider uppercase">Intellectual Property</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mt-2" data-ko="핵심 원천 특허 포트폴리오" data-en="Core Patent Portfolio">핵심 원천 특허 포트폴리오</h2>
+                </div>
+                <p class="text-sm text-slate-500 mt-2 md:mt-0">발명자: 류성언 외 | 출원인: 한양대학교 산학협력단 / ㈜시그널바이오</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Patent 1 -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-bold">특허 1 · BBB 투과 기술</span>
+                        <i class="fa-solid fa-shield-halved text-blue-600 text-lg"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-3 leading-snug">
+                        뇌혈관장벽 통과 효율이 향상된 항 인간 트랜스페린 수용체 항체, 및 이를 이용한 다중특이적 항체 및 약학 조성물 - 1
+                    </h3>
+                    <div class="space-y-2 text-xs text-slate-600 pt-4 border-t border-slate-100">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">한국 특허출원</span>
+                            <span class="font-semibold text-slate-800">10-2022-0085650 (2022.07.12)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">미국 특허출원</span>
+                            <span class="font-semibold text-slate-800">18/578,749 (2024.01.12)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">PCT 국제출원</span>
+                            <span class="font-semibold text-slate-800">PCT/KR2022/010337</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patent 2 -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-bold">특허 2 · 차세대 BBB 셔틀</span>
+                        <i class="fa-solid fa-shield-halved text-blue-600 text-lg"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-3 leading-snug">
+                        뇌혈관장벽 통과 효율이 향상된 항 인간 트랜스페린 수용체 항체, 및 이를 이용한 다중특이적 항체 및 약학 조성물 - 2
+                    </h3>
+                    <div class="space-y-2 text-xs text-slate-600 pt-4 border-t border-slate-100">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">한국 특허출원</span>
+                            <span class="font-semibold text-slate-800">10-2024-000662 (2024.01.16)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">미국 특허출원</span>
+                            <span class="font-semibold text-slate-800">19/147,987 (2025.07.14)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">PCT 국제출원</span>
+                            <span class="font-semibold text-slate-800">PCT/KR2024/000764</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patent 3 -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-md bg-teal-50 text-teal-700 text-xs font-bold">특허 3 · 엔도좀 탈출/AOC</span>
+                        <i class="fa-solid fa-shield-halved text-teal-600 text-lg"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-3 leading-snug">
+                        엔도좀 탈출 효율이 향상된 항 인간 트랜스페린 수용체 항체, 및 이를 이용한 다중특이적 항체 및 약학 조성물
+                    </h3>
+                    <div class="space-y-2 text-xs text-slate-600 pt-4 border-t border-slate-100">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">한국 특허출원</span>
+                            <span class="font-semibold text-slate-800">10-2024-0059164 / 10-2025-0058382</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">PCT 국제출원</span>
+                            <span class="font-semibold text-slate-800">PCT/KR2025/006009 (2025.05.02)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">적용 분야</span>
+                            <span class="font-semibold text-slate-800">항암 세포질 전달 / AOC 치료제</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Strategy & Market Outlook Section -->
+    <section id="business" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-blue-600 font-bold text-sm tracking-wider uppercase">Business &amp; Market Strategy</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2" data-ko="목표 시장 및 글로벌 사업화 전략" data-en="Target Market & Global Commercialization">
+                    목표 시장 및 글로벌 사업화 전략
+                </h2>
+                <p class="text-slate-600 mt-4" data-ko="국내 신속 허가 및 자체·협력 판매망 구축(Step 1)과 임상 1상 이후 글로벌 빅파마 기술이전(Step 2)의 투트랙 전략을 추진합니다." data-en="Executing a dual-track commercialization strategy: rapid domestic approval & sales (Step 1) alongside global big-pharma licensing deals post-Phase I (Step 2).">
+                    국내 신속 허가 및 자체·협력 판매망 구축(Step 1)과 임상 1상 이후 글로벌 빅파마 기술이전(Step 2)의 투트랙 전략을 추진합니다.
+                </p>
+            </div>
+
+            <!-- Market Size Cards (TAM / SAM / SOM) -->
+            <div class="grid md:grid-cols-2 gap-8 mb-14">
+                <!-- Alzheimer's Market -->
+                <div class="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/70 to-white p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-slate-900">치매 치료제 목표 시장 (2030년)</h3>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-600 text-white">First-in-Class</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm">
+                            <div class="text-xs text-slate-400 font-semibold">TAM (전체시장)</div>
+                            <div class="text-lg font-extrabold text-slate-900 mt-1">850조 원</div>
+                            <div class="text-xs text-blue-600 font-medium mt-0.5">국내 40조 원</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm">
+                            <div class="text-xs text-slate-400 font-semibold">SAM (유효시장)</div>
+                            <div class="text-lg font-extrabold text-slate-900 mt-1">100조 원</div>
+                            <div class="text-xs text-blue-600 font-medium mt-0.5">국내 5조 원</div>
+                        </div>
+                        <div class="bg-blue-600 text-white p-4 rounded-xl shadow-md">
+                            <div class="text-xs text-blue-100 font-semibold">SOM (수익시장)</div>
+                            <div class="text-lg font-extrabold mt-1">20조 원</div>
+                            <div class="text-xs text-cyan-200 font-medium mt-0.5">국내 1조 원</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4">* 세계 시장 점유율 10~20%, 한국 시장 점유율 20~40% 목표 (USD 기준 글로벌 $35B / 국내 $1.7B)</p>
+                </div>
+
+                <!-- Cancer Market -->
+                <div class="rounded-2xl border border-cyan-100 bg-gradient-to-br from-cyan-50/70 to-white p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-slate-900">항암제 목표 시장 (2032년)</h3>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-600 text-white">AOC Platform</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm">
+                            <div class="text-xs text-slate-400 font-semibold">TAM (전체시장)</div>
+                            <div class="text-lg font-extrabold text-slate-900 mt-1">$450B</div>
+                            <div class="text-xs text-cyan-600 font-medium mt-0.5">약 600조 원</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm">
+                            <div class="text-xs text-slate-400 font-semibold">SAM (유효시장)</div>
+                            <div class="text-lg font-extrabold text-slate-900 mt-1">$20B</div>
+                            <div class="text-xs text-cyan-600 font-medium mt-0.5">대장암·전이암</div>
+                        </div>
+                        <div class="bg-cyan-600 text-white p-4 rounded-xl shadow-md">
+                            <div class="text-xs text-cyan-100 font-semibold">SOM (수익시장)</div>
+                            <div class="text-lg font-extrabold mt-1">$20B</div>
+                            <div class="text-xs text-teal-200 font-medium mt-0.5">국내 $1B</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4">* 세포 내 표적 항암 치료제 시장의 세계 5%, 한국 10% 점유 목표</p>
+                </div>
+            </div>
+
+            <!-- Roadmap & Revenue Outlook -->
+            <div class="bg-slate-900 text-white rounded-2xl p-8 sm:p-10">
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-cyan-400"></i>
+                    <span>단계별 사업화 로드맵 및 매출 전망</span>
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-slate-800/90 p-6 rounded-xl border border-slate-700">
+                        <div class="text-cyan-400 font-extrabold text-lg mb-1">2026 – 2028</div>
+                        <div class="font-bold text-white mb-2">임상 진입 및 글로벌 기술이전</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            한양대병원 성동구 치매센터 확보 환자군 기반 신속 임상 수행. 임상 1상 완료 후 글로벌 빅파마(바이오젠, 로슈, 사노피 등) 제휴 및 기술이전 추진
+                        </p>
+                    </div>
+                    <div class="bg-slate-800/90 p-6 rounded-xl border border-slate-700">
+                        <div class="text-blue-400 font-extrabold text-lg mb-1">2029</div>
+                        <div class="font-bold text-white mb-2">치매 치료제 상용화 및 라이선싱</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            한국 식약처 허가 취득 및 국내 시판 개시(국내 제약사 J사, D사 등과 판매망 협력). 치매 치료제 국내 매출 2,000억~1조 원 및 기술이전 계약액 2조 원 목표
+                        </p>
+                    </div>
+                    <div class="bg-slate-800/90 p-6 rounded-xl border border-slate-700">
+                        <div class="text-teal-400 font-extrabold text-lg mb-1">2031 ~</div>
+                        <div class="font-bold text-white mb-2">항암 파이프라인 출시 및 글로벌 확장</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            대장암·췌장암 AOC 치료제 시판 및 후속 파이프라인 확장을 통해 연간 국내 매출 2조~7.5조 원, 글로벌 매출 40조~60조 원 달성 목표
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership, Team & History Section -->
+    <section id="team" class="py-20 bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                <!-- Leadership & Team -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <span class="text-blue-600 font-bold text-sm tracking-wider uppercase">Leadership &amp; R&amp;D Team</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">경영진 및 핵심 연구인력</h2>
+                    </div>
+
+                    <!-- CEO Profile -->
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                            <div>
+                                <span class="text-xs font-bold text-blue-600 uppercase">CEO / 대표이사</span>
+                                <h3 class="text-2xl font-extrabold text-slate-900">류성언 <span class="text-base font-medium text-slate-500">Seong Eon Ryu, Ph.D.</span></h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold self-start sm:self-center">한양대학교 생명공학과 교수</span>
+                        </div>
+                        <ul class="mt-4 space-y-2 text-sm text-slate-600">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-caret-right text-blue-600"></i> <span><strong>2009 – 현재:</strong> 한양대학교 생명공학과 교수 (한국구조생물학회 회장, 국가과학기술연구회 이사 역임)</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-caret-right text-blue-600"></i> <span><strong>1994 – 2009:</strong> 한국생명공학연구원(KRIBB) 책임연구원, 단백체시스템연구단장</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Advisory Board -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h4 class="font-bold text-slate-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-user-doctor text-blue-600"></i>
+                            <span>임상·의학 자문위원단</span>
+                        </h4>
+                        <div class="grid sm:grid-cols-2 gap-4 text-sm text-slate-600">
+                            <div><strong class="text-slate-800">강주섭 교수</strong><br><span class="text-xs text-slate-500">한양대학교 의과대학 약리학교실</span></div>
+                            <div><strong class="text-slate-800">김희진 교수 등</strong><br><span class="text-xs text-slate-500">한양대학교병원 신경과 (치매 임상 전문)</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corporate History -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm h-full">
+                        <span class="text-blue-600 font-bold text-sm tracking-wider uppercase">Milestones</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mt-1 mb-8">회사 연혁</h2>
+
+                        <div class="relative border-l-2 border-blue-200 ml-3 space-y-7">
+                            <div class="relative pl-6">
+                                <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-blue-600 border-4 border-white shadow"></span>
+                                <div class="text-xs font-bold text-blue-600">2026</div>
+                                <div class="font-bold text-slate-900 text-sm">치매 치료제(SB-001) 임상 1상 IND 신청 및 추진</div>
+                                <p class="text-xs text-slate-500 mt-0.5">한양대병원 임상 1상 진행 및 췌장암 치료제 전임상 개발</p>
+                            </div>
+                            <div class="relative pl-6">
+                                <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-cyan-500 border-4 border-white shadow"></span>
+                                <div class="text-xs font-bold text-cyan-600">2025. 05</div>
+                                <div class="font-bold text-slate-900 text-sm">엔도좀 탈출 항체 국내 및 PCT 국제특허 출원</div>
+                                <p class="text-xs text-slate-500 mt-0.5">한양대·시그널바이오 공동출원 (PCT/KR2025/006009)</p>
+                            </div>
+                            <div class="relative pl-6">
+                                <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow"></span>
+                                <div class="text-xs font-bold text-blue-600">2024</div>
+                                <div class="font-bold text-slate-900 text-sm">SB-001 GLP 독성시험 완료 및 특허 2·3 출원</div>
+                                <p class="text-xs text-slate-500 mt-0.5">바이오톡스텍 4주 반복 독성 무해성 확인, 항체 GMP 생산시설 구축</p>
+                            </div>
+                            <div class="relative pl-6">
+                                <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-400 border-4 border-white shadow"></span>
+                                <div class="text-xs font-bold text-slate-500">2022. 04 – 07</div>
+                                <div class="font-bold text-slate-900 text-sm">정부과제 선정 및 원천 특허 1 출원</div>
+                                <p class="text-xs text-slate-500 mt-0.5">치매 치료제 개발 정부과제 참여기업 선정, BBB 투과 항체 특허 출원</p>
+                            </div>
+                            <div class="relative pl-6">
+                                <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-400 border-4 border-white shadow"></span>
+                                <div class="text-xs font-bold text-slate-500">2020. 07</div>
+                                <div class="font-bold text-slate-900 text-sm">㈜시그널바이오 법인 설립</div>
+                                <p class="text-xs text-slate-500 mt-0.5">한양대학교 실험실 창업기업으로 출범</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-slate-950 text-slate-400 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                <div class="md:col-span-6 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl font-extrabold tracking-tight text-white">SIGNALBIO<sup class="text-xs text-cyan-400 ml-0.5">&reg;</sup></span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                        Therapeutics for Your Healthy Life.<br>
+                        트랜스페린 수용체(TfR1) 이중항체 기반 뇌혈관장벽 투과 및 세포질 약물전달 플랫폼 혁신 기업 ㈜시그널바이오입니다.
+                    </p>
+                    <div class="text-xs text-slate-500 pt-2">
+                        한양대학교 생명공학과 / 한양대학교병원 임상연구 협력 (서울특별시 성동구 왕십리로 222)
+                    </div>
+                </div>
+
+                <div class="md:col-span-6 bg-slate-900 p-6 rounded-2xl border border-slate-800">
+                    <h4 class="text-white font-bold text-base mb-3">IR &amp; 기술이전(Licensing) 파트너십 문의</h4>
+                    <form onsubmit="handleInquiry(event)" class="space-y-3">
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <input type="text" required placeholder="성함 / 소속기관" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-blue-500">
+                            <input type="email" required placeholder="이메일 주소" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-blue-500">
+                        </div>
+                        <textarea rows="2" required placeholder="공동연구, 기술이전(L/O), 투자 문의 내용을 남겨주세요." class="w-full px-3.5 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-blue-500"></textarea>
+                        <button type="submit" class="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors">
+                            문의 접수하기
+                        </button>
+                    </form>
+                    <p id="inquiryFeedback" class="hidden text-xs text-cyan-400 mt-2 font-medium"></p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <div>&copy; 2026 SIGNALBIO Inc. All rights reserved.</div>
+                <div>Based on SignalBio Corporate &amp; IR Presentation</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'ko';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ko' ? 'en' : 'ko';
+            document.querySelectorAll('[data-ko]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            document.getElementById('langLabel').textContent = currentLang === 'ko' ? 'EN / 한국어' : '한국어 / EN';
+        }
+
+        function handleInquiry(e) {
+            e.preventDefault();
+            const fb = document.getElementById('inquiryFeedback');
+            fb.textContent = currentLang === 'ko'
+                ? '문의가 정상적으로 접수되었습니다. 담당자 확인 후 연락드리겠습니다.'
+                : 'Your inquiry has been submitted. Our team will get back to you shortly.';
+            fb.classList.remove('hidden');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
